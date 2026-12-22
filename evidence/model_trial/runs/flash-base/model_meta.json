@@ -1,0 +1,21 @@
+{
+  "trial": "trial-B-flash",
+  "model": "deepseek-v4.1-flash",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "max_tokens": 16384,
+  "max_steps": 40,
+  "budget_min": 20,
+  "length_nudges": 0,
+  "steps": 27,
+  "elapsed_s": 1201,
+  "finish_reason": "budget_exceeded",
+  "usage": {
+    "prompt_tokens": 526218,
+    "completion_tokens": 2746,
+    "total_tokens": 528964
+  },
+  "final_report": "",
+  "started_at": "2026-12-22T06:23:51.249Z",
+  "sandbox": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\tmp\\22980\\trials\\trial-B-flash\\app"
+}

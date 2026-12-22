@@ -1,0 +1,24 @@
+Trial provenance — control: DeepSeek V4.1 Flash base (non-agent, failed)
+================================================================
+trial id          : trial-B-flash
+model             : deepseek-v4.1-flash
+role              : control: DeepSeek V4.1 Flash base (non-agent, failed)
+started (UTC)     : 2026-12-22T06:23:51.249Z
+elapsed           : 1201 s
+steps             : 27 (max 40, budget 20 min)
+finish_reason     : budget_exceeded
+temperature       : 0 | reasoning_effort: none | max_tokens: 16384
+tokens            : prompt 526218, completion 2746, total 528964
+relay             : OpenAI-compatible endpoint (api.yeluofengsui.cn/v1), model deepseek-* only;
+                    Claude/GPT models on the same relay returned HTTP 403 INSUFFICIENT_BALANCE and were not used.
+runner            : local agent loop (tmp/22980/trial_agent.mjs): function-calling with tools
+                    bash (powershell.exe -NoProfile, hidden, cwd=sandbox, 120s timeout),
+                    read_file, write_file, edit_file, list_files; sandbox path guard; 3 API retries.
+sandbox           : fresh copy of harbor/environment/workspace (starter/baseline), no solution, no hidden cases,
+                    no faults, no verifier, no git history from the deliverable; commands touching ../, drive letters,
+                    /app, deliveries/clawhunt/state paths, $env:, or network are rejected.
+prompt            : harbor/instruction.md verbatim + task framing (see prompt.md); docs reachable in workspace.
+evaluation        : after the run, the untouched final workspace was scored with the same
+                    harbor/tests/verifier/run_verifier.py as the deliverable (no manual adjustments).
+artifacts         : transcript.jsonl (every step), submission/trial.diff, submission/files/**, verifier_result.json.
+honesty note      : scores are taken as-is from the verifier; no retries, no cherry-picking of the diff.

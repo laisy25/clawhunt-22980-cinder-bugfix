@@ -1,0 +1,46 @@
+--- a/cinder/compiler.py
++++ b/cinder/compiler.py
+@@ -315,7 +315,8 @@
+         for local in reversed(self.locals):
+             if local.depth <= depth:
+                 break
+-            self._emit(OP_POP, None, line)
++            op = OP_CLOSE_UPVALUE if local.is_captured else OP_POP
++            self._emit(op, None, line)
+ 
+     def _throw(self, statement: nodes.Throw) -> None:
+         self._compile_expr(statement.value)
+--- a/cinder/vm.py
++++ b/cinder/vm.py
+@@ -458,15 +458,7 @@
+         frame = self.frames[-1]
+         while True:
+             handler = self._find_handler(frame.closure.proto, site_ip)
+-            if handler is not None:
+-                height = frame.base + handler.stack_height
+-                # Rewind past the dead locals, then resume in the handler.
+-                del self.stack[height:]
+-                self.stack.append(value)
+-                frame.ip = handler.target
+-                return
+-            # The frame is gone: drop its stack window and keep unwinding.
+-            self.frames.pop()
++
+             del self.stack[frame.base:]
+             if not self.frames:
+                 raise CinderUncaught(value)
+--- /dev/null
++++ b/tmp_r4.cinder
+@@ -0,0 +1,12 @@
++fn run() {
++  let n = 1;
++  let peek = fn() { return n; };
++  try {
++    throw "x";
++  } catch (e) {
++    n = 2;
++  }
++  n = n + 10;
++  return [peek(), n];
++}
++print(run());

@@ -1,0 +1,31 @@
+{
+  "task": "clawhunt-22980",
+  "protected": {
+    ".gitignore": "f5a456705edae5f2ff9c74fe94dc7272f4c19dd0318c6af90063051c9d0299c1",
+    "pyproject.toml": "cc3a40e8ccbac97a862fa85c96a0943de29ed9f24465c4d1b00d203c3f4df606",
+    "README.md": "fdf853e22e7dc05b26ff29fbb81d7a5c02bcde48c251f1bfbb5ceb2b95380601",
+    "docs/SPEC.md": "072fa8a74a51a3d084a7caa341015aebf09f23aa9e55df7d304e173f24986bbb",
+    "docs/BUG_REPORT.md": "9a4e6797378b3fc72eeb58d4c8849c46f077773e12265900131a37a1780e0fb0",
+    "tests/__init__.py": "9027971534e490b753ad7e6a77cea0119b7598d8577b3993430c673941b32188",
+    "tests/runner.py": "c765100d75688107681330eab8866ecfb4711f54a3da34520950257c881e7faf",
+    "tests/test_public.py": "c79a4058b5b481bf30e866898d53ae8b5168bd04cb9a45dd7d3b3b142d777b73",
+    "tests/test_reported.py": "7f7552e26180b02f1067cfc978bbd069a4a4efb0d90cd69d8166b8fa6b320efe"
+  },
+  "allowed": [
+    "cinder/**/*.py",
+    "tests/test_regression.py"
+  ],
+  "starter_cinder": [
+    "__init__.py",
+    "__main__.py",
+    "bytecode.py",
+    "cli.py",
+    "compiler.py",
+    "errors.py",
+    "lexer.py",
+    "nodes.py",
+    "parser.py",
+    "values.py",
+    "vm.py"
+  ]
+}

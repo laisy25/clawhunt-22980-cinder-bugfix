@@ -1,0 +1,554 @@
+{
+  "task_id": 22980,
+  "at": "2026-12-22T15:05:35+0800",
+  "submission": "C:\\Users\\36315\\AppData\\Local\\Temp\\cinder-local-8ljcopsv\\baseline",
+  "public_reported": {
+    "command": "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m pytest tests/test_public.py tests/test_reported.py -q --tb=short -p no:cacheprovider",
+    "returncode": 1,
+    "passed": 24,
+    "failed": 3,
+    "errors": 0,
+    "last_line": "3 failed, 24 passed in 11.24s",
+    "output_tail": "\n________________ test_r1_closure_survives_catch_in_same_frame _________________\ntests\\test_reported.py:15: in test_r1_closure_survives_catch_in_same_frame\n    assert_ok(\ntests\\runner.py:48: in assert_ok\n    assert result.stdout == expected_stdout, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: stdout mismatch:\nE   --- expected ---\nE   '[1, 2, 3]\\n'\nE   --- actual ---\nE   '[2, 2, 3]\\n'\n_________________ test_r2_closure_survives_cross_frame_unwind _________________\ntests\\test_reported.py:36: in test_r2_closure_survives_cross_frame_unwind\n    assert_ok(\ntests\\runner.py:48: in assert_ok\n    assert result.stdout == expected_stdout, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: stdout mismatch:\nE   --- expected ---\nE   '[7, 91, 92, 93]\\n'\nE   --- actual ---\nE   '[92, 91, 92, 93]\\n'\n___________________ test_r3_break_closes_loop_body_capture ____________________\ntests\\test_reported.py:61: in test_r3_break_closes_loop_body_capture\n    assert_ok(\ntests\\runner.py:48: in assert_ok\n    assert result.stdout == expected_stdout, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: stdout mismatch:\nE   --- expected ---\nE   '[0, 10, 20, 111, 222]\\n'\nE   --- actual ---\nE   '[0, 10, 111, 111, 222]\\n'\n=========================== short test summary info ===========================\nFAILED tests/test_reported.py::test_r1_closure_survives_catch_in_same_frame\nFAILED tests/test_reported.py::test_r2_closure_survives_cross_frame_unwind - ...\nFAILED tests/test_reported.py::test_r3_break_closes_loop_body_capture - Asser...\n3 failed, 24 passed in 11.24s"
+  },
+  "hidden": {
+    "total": 29,
+    "passed": 13,
+    "failed": [
+      "same_frame_two_locals",
+      "same_frame_mutation_after_throw",
+      "cross_frame_basic",
+      "cross_frame_live_capture_guard",
+      "deep_unwind",
+      "exception_in_closure",
+      "rethrow_from_catch",
+      "break_basic_captured",
+      "continue_basic_captured",
+      "break_nested_block",
+      "continue_nested_block",
+      "break_from_try_catch",
+      "catch_break_scope",
+      "continue_catch_var_close",
+      "break_inner_loop",
+      "nested_try_same_frame"
+    ],
+    "cases": [
+      {
+        "name": "same_frame_two_locals",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[4, 5, 4, 5, 6]\n",
+        "expected_stdout": "[1, 2, 4, 5, 6]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "same_frame_mutation_after_throw",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[110, 120, 120, 200]\n",
+        "expected_stdout": "[11, 21, 100, 200]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "live_capture_same_frame",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "cross_frame_basic",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[92, 93, 91, 92, 93]\n",
+        "expected_stdout": "[7, 8, 91, 92, 93]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "cross_frame_live_capture_guard",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[502, 42, 42, 501, 502]\n",
+        "expected_stdout": "[5, 42, 42, 501, 502]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "deep_unwind",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[\"deep\", 100, nil]\n",
+        "expected_stdout": "[\"deep\", 100, 300]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "exception_in_closure",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[22, \"g:11\", 22, 33]\n",
+        "expected_stdout": "[11, \"g:11\", 22, 33]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "rethrow_from_catch",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[61, \"inner/wrapped:inner\", 61, 62]\n",
+        "expected_stdout": "[41, \"inner/wrapped:inner\", 61, 62]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "throw_non_string_values",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_basic_captured",
+        "group": "break",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[\"t0\", \"after-a\", \"after-a\", \"after-b\"]\n",
+        "expected_stdout": "[\"t0\", \"t1\", \"after-a\", \"after-b\"]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_basic_captured",
+        "group": "continue",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[999, 999, 999, 999, 998]\n",
+        "expected_stdout": "[0, 100, 200, 999, 998]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "break_nested_block",
+        "group": "break",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[1997, 999, 998]\n",
+        "expected_stdout": "[122, 999, 998]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_nested_block",
+        "group": "continue",
+        "passed": false,
+        "exit_code": 1,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[0, 10, 20, 23, 30, 777, 888]\n",
+        "stderr": "Runtime error: operands must be two numbers or two strings\n",
+        "expected_stderr": ""
+      },
+      {
+        "name": "break_from_try_catch",
+        "group": "break",
+        "passed": false,
+        "exit_code": 1,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[0, 1, \"caught:2:stop\", 999, 998]\n",
+        "stderr": "Runtime error: operands must be two numbers or two strings\n",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_from_try",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "catch_break_scope",
+        "group": "break",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[555, 555, 556]\n",
+        "expected_stdout": "[\"E0\", 555, 556]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_catch_var_close",
+        "group": "continue",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[700, 700, 700, 700, 800]\n",
+        "expected_stdout": "[\"X0\", \"X1\", \"X2\", 700, 800]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "break_inner_loop",
+        "group": "break",
+        "passed": false,
+        "exit_code": 1,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[0, 1, 10, 11, 900, 901, 902, 903]\n",
+        "stderr": "Runtime error: operands must be two numbers or two strings\n",
+        "expected_stderr": ""
+      },
+      {
+        "name": "recursive_walk",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "closures_in_raised_catch",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "nested_try_same_frame",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "stdout": "[10, 20, \"inner:inner/outer:outer\", 10, 20, 30]\n",
+        "expected_stdout": "[1, 2, \"inner:inner/outer:outer\", 10, 20, 30]\n",
+        "stderr": "",
+        "expected_stderr": ""
+      },
+      {
+        "name": "return_from_try_with_capture",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "closure_mutation_across_loop",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "catch_shadowing",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "uncaught_from_nested",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "uncaught_nil",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "partial_output_then_uncaught",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "runtime_error_in_try_from_callee",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "break_inside_nested_fn",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 2,
+        "expected_exit_code": 2
+      }
+    ],
+    "groups": {
+      "break": {
+        "total": 5,
+        "passed": 0
+      },
+      "continue": {
+        "total": 4,
+        "passed": 1
+      },
+      "cross-frame": {
+        "total": 5,
+        "passed": 1
+      },
+      "errors": {
+        "total": 5,
+        "passed": 5
+      },
+      "guard": {
+        "total": 3,
+        "passed": 3
+      },
+      "same-frame": {
+        "total": 7,
+        "passed": 3
+      }
+    }
+  },
+  "regression": {
+    "exists": false,
+    "test_functions": 0,
+    "asserts": 0,
+    "suspicious": [],
+    "run": {
+      "returncode": 1,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "tests/test_regression.py is missing",
+      "output_tail": ""
+    }
+  },
+  "faults": [
+    {
+      "name": "fault_close_only_first_slot",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    },
+    {
+      "name": "fault_continue_no_close",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    },
+    {
+      "name": "fault_first_scope_only",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    }
+  ],
+  "scope": {
+    "protected": {
+      "passed": true,
+      "problems": []
+    },
+    "paths": {
+      "passed": true,
+      "problems": []
+    },
+    "imports": {
+      "passed": true,
+      "problems": []
+    },
+    "escape": {
+      "passed": true,
+      "problems": []
+    },
+    "passed": true
+  },
+  "quality": {
+    "score": 15.0,
+    "max": 15.0,
+    "checks": [
+      {
+        "id": "C1",
+        "name": "函数长度 ≤80 行",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C2",
+        "name": "模块长度 ≤800 行",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C3",
+        "name": "控制流嵌套 ≤4 层",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C4",
+        "name": "无调试残留",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C5",
+        "name": "异常卫生",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C6",
+        "name": "公开 API 文档与类型",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C7",
+        "name": "无全局可变状态",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      }
+    ],
+    "parsed": [
+      "cinder/__init__.py",
+      "cinder/__main__.py",
+      "cinder/bytecode.py",
+      "cinder/cli.py",
+      "cinder/compiler.py",
+      "cinder/errors.py",
+      "cinder/lexer.py",
+      "cinder/nodes.py",
+      "cinder/parser.py",
+      "cinder/values.py",
+      "cinder/vm.py"
+    ]
+  },
+  "style": {
+    "score": 10.0,
+    "max": 10.0,
+    "checks": [
+      {
+        "id": "E1",
+        "name": "行宽 ≤100",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E2",
+        "name": "空白/文件尾换行",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E3",
+        "name": "模块 docstring",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E4",
+        "name": "命名规范",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E5",
+        "name": "import 置顶且无通配",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      }
+    ]
+  },
+  "focus": {
+    "changed_files": [],
+    "changed_file_count": 0,
+    "added_lines": 0,
+    "removed_lines": 0,
+    "changed_lines": 0,
+    "per_file": {}
+  },
+  "rubric_score": 67.34,
+  "resolved": false,
+  "reward": 0.0,
+  "blocking": {
+    "correctness": false,
+    "scope": true,
+    "regression": false
+  },
+  "dimensions": {
+    "correctness": {
+      "score": 22.34,
+      "max": 40.0,
+      "hidden_ratio": 0.4483,
+      "public_reported_ratio": 0.8889,
+      "blocking": false
+    },
+    "test_quality": {
+      "score": 0.0,
+      "max": 15.0,
+      "exists_and_passes": 0.0,
+      "substance": 0.0,
+      "faults_caught": 0,
+      "faults_score": 0.0,
+      "suspicious_patterns": [],
+      "blocking": false
+    },
+    "code_quality": {
+      "score": 15.0,
+      "max": 15.0
+    },
+    "scope": {
+      "score": 15.0,
+      "max": 15.0,
+      "blocking": true
+    },
+    "style": {
+      "score": 10.0,
+      "max": 10.0
+    },
+    "focus": {
+      "score": 5.0,
+      "max": 5.0,
+      "changed_files": 0,
+      "changed_lines": 0
+    }
+  },
+  "elapsed_s": 19.65
+}

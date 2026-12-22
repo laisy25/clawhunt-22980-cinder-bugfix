@@ -1,0 +1,4 @@
+fault                        public+reported    regression                 hidden     caught
+fault_close_only_first_slot  27 passed/0 failed 14 passed/1 failed         28/29      YES
+fault_continue_no_close      27 passed/0 failed 12 passed/3 failed         26/29      YES
+fault_first_scope_only       27 passed/0 failed 10 passed/5 failed         24/29      YES

@@ -1,0 +1,12 @@
+fn run() {
+  let n = 1;
+  let peek = fn() { return n; };
+  try {
+    throw "x";
+  } catch (e) {
+    n = 2;
+  }
+  n = n + 10;
+  return [peek(), n];
+}
+print(run());

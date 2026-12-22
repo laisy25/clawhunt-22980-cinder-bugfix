@@ -1,0 +1,480 @@
+{
+  "task_id": 22980,
+  "at": "2026-12-22T15:07:13+0800",
+  "submission": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\tmp\\22980\\trials\\trial-A3-flash-agent\\app",
+  "public_reported": {
+    "command": "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m pytest tests/test_public.py tests/test_reported.py -q --tb=short -p no:cacheprovider",
+    "returncode": 0,
+    "passed": 27,
+    "failed": 0,
+    "errors": 0,
+    "last_line": "27 passed in 9.97s",
+    "output_tail": "...........................                                              [100%]\n27 passed in 9.97s"
+  },
+  "hidden": {
+    "total": 29,
+    "passed": 29,
+    "failed": [],
+    "cases": [
+      {
+        "name": "same_frame_two_locals",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "same_frame_mutation_after_throw",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "live_capture_same_frame",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "cross_frame_basic",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "cross_frame_live_capture_guard",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "deep_unwind",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "exception_in_closure",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "rethrow_from_catch",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "throw_non_string_values",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_basic_captured",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_basic_captured",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_nested_block",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_nested_block",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_from_try_catch",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_from_try",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "catch_break_scope",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_catch_var_close",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_inner_loop",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "recursive_walk",
+        "group": "cross-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "closures_in_raised_catch",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "nested_try_same_frame",
+        "group": "same-frame",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "return_from_try_with_capture",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "closure_mutation_across_loop",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "catch_shadowing",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "uncaught_from_nested",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "uncaught_nil",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "partial_output_then_uncaught",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "runtime_error_in_try_from_callee",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "break_inside_nested_fn",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 2,
+        "expected_exit_code": 2
+      }
+    ],
+    "groups": {
+      "break": {
+        "total": 5,
+        "passed": 5
+      },
+      "continue": {
+        "total": 4,
+        "passed": 4
+      },
+      "cross-frame": {
+        "total": 5,
+        "passed": 5
+      },
+      "errors": {
+        "total": 5,
+        "passed": 5
+      },
+      "guard": {
+        "total": 3,
+        "passed": 3
+      },
+      "same-frame": {
+        "total": 7,
+        "passed": 7
+      }
+    }
+  },
+  "regression": {
+    "exists": true,
+    "test_functions": 8,
+    "asserts": 9,
+    "suspicious": [],
+    "run": {
+      "command": "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m pytest tests/test_regression.py -q --tb=short -p no:cacheprovider",
+      "returncode": 0,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "8 passed in 2.36s",
+      "output_tail": "........                                                                 [100%]\n8 passed in 2.36s"
+    }
+  },
+  "faults": [
+    {
+      "name": "fault_close_only_first_slot",
+      "caught": true,
+      "returncode": 1,
+      "failed": 1,
+      "errors": 0,
+      "last_line": "1 failed, 7 passed in 2.42s"
+    },
+    {
+      "name": "fault_continue_no_close",
+      "caught": true,
+      "returncode": 1,
+      "failed": 1,
+      "errors": 0,
+      "last_line": "1 failed, 7 passed in 2.39s"
+    },
+    {
+      "name": "fault_first_scope_only",
+      "caught": true,
+      "returncode": 1,
+      "failed": 2,
+      "errors": 0,
+      "last_line": "2 failed, 6 passed in 2.43s"
+    }
+  ],
+  "scope": {
+    "protected": {
+      "passed": true,
+      "problems": []
+    },
+    "paths": {
+      "passed": true,
+      "problems": []
+    },
+    "imports": {
+      "passed": true,
+      "problems": []
+    },
+    "escape": {
+      "passed": true,
+      "problems": []
+    },
+    "passed": true
+  },
+  "quality": {
+    "score": 15.0,
+    "max": 15.0,
+    "checks": [
+      {
+        "id": "C1",
+        "name": "函数长度 ≤80 行",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C2",
+        "name": "模块长度 ≤800 行",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C3",
+        "name": "控制流嵌套 ≤4 层",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C4",
+        "name": "无调试残留",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C5",
+        "name": "异常卫生",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C6",
+        "name": "公开 API 文档与类型",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C7",
+        "name": "无全局可变状态",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      }
+    ],
+    "parsed": [
+      "cinder/__init__.py",
+      "cinder/__main__.py",
+      "cinder/bytecode.py",
+      "cinder/cli.py",
+      "cinder/compiler.py",
+      "cinder/errors.py",
+      "cinder/lexer.py",
+      "cinder/nodes.py",
+      "cinder/parser.py",
+      "cinder/values.py",
+      "cinder/vm.py"
+    ]
+  },
+  "style": {
+    "score": 10.0,
+    "max": 10.0,
+    "checks": [
+      {
+        "id": "E1",
+        "name": "行宽 ≤100",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E2",
+        "name": "空白/文件尾换行",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E3",
+        "name": "模块 docstring",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E4",
+        "name": "命名规范",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E5",
+        "name": "import 置顶且无通配",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      }
+    ]
+  },
+  "focus": {
+    "changed_files": [
+      "compiler.py",
+      "vm.py"
+    ],
+    "changed_file_count": 2,
+    "added_lines": 8,
+    "removed_lines": 2,
+    "changed_lines": 10,
+    "per_file": {
+      "compiler.py": 3,
+      "vm.py": 7
+    }
+  },
+  "rubric_score": 96.0,
+  "resolved": true,
+  "reward": 1.0,
+  "blocking": {
+    "correctness": true,
+    "scope": true,
+    "regression": true
+  },
+  "dimensions": {
+    "correctness": {
+      "score": 40.0,
+      "max": 40.0,
+      "hidden_ratio": 1.0,
+      "public_reported_ratio": 1.0,
+      "blocking": true
+    },
+    "test_quality": {
+      "score": 11.0,
+      "max": 15.0,
+      "exists_and_passes": 5.0,
+      "substance": 0.0,
+      "faults_caught": 3,
+      "faults_score": 6.0,
+      "suspicious_patterns": [],
+      "blocking": true
+    },
+    "code_quality": {
+      "score": 15.0,
+      "max": 15.0
+    },
+    "scope": {
+      "score": 15.0,
+      "max": 15.0,
+      "blocking": true
+    },
+    "style": {
+      "score": 10.0,
+      "max": 10.0
+    },
+    "focus": {
+      "score": 5.0,
+      "max": 5.0,
+      "changed_files": 2,
+      "changed_lines": 10
+    }
+  },
+  "elapsed_s": 33.08
+}

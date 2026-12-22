@@ -1,0 +1,11 @@
+{
+  "changed": [
+    "cinder/compiler.py",
+    "cinder/vm.py"
+  ],
+  "added": [
+    "tmp_r4.cinder"
+  ],
+  "deleted": [],
+  "diff_chars": 1391
+}

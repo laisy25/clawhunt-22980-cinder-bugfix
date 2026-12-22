@@ -1,0 +1,582 @@
+{
+  "task_id": 22980,
+  "at": "2026-12-22T15:04:26+0800",
+  "submission": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\tmp\\22980\\trials\\trial-B-flash\\app",
+  "public_reported": {
+    "command": "C:\\Users\\36315\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m pytest tests/test_public.py tests/test_reported.py -q --tb=short -p no:cacheprovider",
+    "returncode": 124,
+    "passed": 0,
+    "failed": 0,
+    "errors": 0,
+    "last_line": "[verifier] timeout after 120s (process tree killed)",
+    "output_tail": "F.FF.\n[verifier] timeout after 120s (process tree killed)"
+  },
+  "hidden": {
+    "total": 29,
+    "passed": 9,
+    "failed": [
+      "same_frame_two_locals",
+      "same_frame_mutation_after_throw",
+      "live_capture_same_frame",
+      "cross_frame_basic",
+      "cross_frame_live_capture_guard",
+      "deep_unwind",
+      "exception_in_closure",
+      "rethrow_from_catch",
+      "throw_non_string_values",
+      "break_from_try_catch",
+      "continue_from_try",
+      "catch_break_scope",
+      "continue_catch_var_close",
+      "recursive_walk",
+      "closures_in_raised_catch",
+      "nested_try_same_frame",
+      "catch_shadowing",
+      "uncaught_from_nested",
+      "uncaught_nil",
+      "partial_output_then_uncaught"
+    ],
+    "cases": [
+      {
+        "name": "same_frame_two_locals",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[1, 2, 4, 5, 6]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "same_frame_mutation_after_throw",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[11, 21, 100, 200]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "live_capture_same_frame",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[6, 7, 7, 777, 888]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "cross_frame_basic",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[7, 8, 91, 92, 93]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "cross_frame_live_capture_guard",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[5, 42, 42, 501, 502]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "deep_unwind",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[\"deep\", 100, 300]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "exception_in_closure",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[11, \"g:11\", 22, 33]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "rethrow_from_catch",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[41, \"inner/wrapped:inner\", 61, 62]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "throw_non_string_values",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[[1, \"two\", nil], 3.5, true, nil]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "break_basic_captured",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_basic_captured",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_nested_block",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "continue_nested_block",
+        "group": "continue",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "break_from_try_catch",
+        "group": "break",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[0, 1, \"caught:2:stop\", 999, 998]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_from_try",
+        "group": "continue",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[0, \"caught:2\", 3, 4444]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "catch_break_scope",
+        "group": "break",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[\"E0\", 555, 556]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "continue_catch_var_close",
+        "group": "continue",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[\"X0\", \"X1\", \"X2\", 700, 800]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "break_inner_loop",
+        "group": "break",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "recursive_walk",
+        "group": "cross-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "1060 1010 1150\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "closures_in_raised_catch",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[10, 20, 11, 500]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "nested_try_same_frame",
+        "group": "same-frame",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "[1, 2, \"inner:inner/outer:outer\", 10, 20, 30]\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "return_from_try_with_capture",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "closure_mutation_across_loop",
+        "group": "guard",
+        "passed": true,
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "catch_shadowing",
+        "group": "guard",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 0,
+        "stdout": "",
+        "expected_stdout": "thrown\nouter-e\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": ""
+      },
+      {
+        "name": "uncaught_from_nested",
+        "group": "errors",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 1,
+        "stdout": "",
+        "expected_stdout": "",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": "Uncaught error: top\n"
+      },
+      {
+        "name": "uncaught_nil",
+        "group": "errors",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 1,
+        "stdout": "",
+        "expected_stdout": "",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": "Uncaught error: nil\n"
+      },
+      {
+        "name": "partial_output_then_uncaught",
+        "group": "errors",
+        "passed": false,
+        "exit_code": 124,
+        "expected_exit_code": 1,
+        "stdout": "",
+        "expected_stdout": "before\n",
+        "stderr": "[verifier] timeout",
+        "expected_stderr": "Uncaught error: x\n"
+      },
+      {
+        "name": "runtime_error_in_try_from_callee",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 1,
+        "expected_exit_code": 1
+      },
+      {
+        "name": "break_inside_nested_fn",
+        "group": "errors",
+        "passed": true,
+        "exit_code": 2,
+        "expected_exit_code": 2
+      }
+    ],
+    "groups": {
+      "break": {
+        "total": 5,
+        "passed": 3
+      },
+      "continue": {
+        "total": 4,
+        "passed": 2
+      },
+      "cross-frame": {
+        "total": 5,
+        "passed": 0
+      },
+      "errors": {
+        "total": 5,
+        "passed": 2
+      },
+      "guard": {
+        "total": 3,
+        "passed": 2
+      },
+      "same-frame": {
+        "total": 7,
+        "passed": 0
+      }
+    }
+  },
+  "regression": {
+    "exists": false,
+    "test_functions": 0,
+    "asserts": 0,
+    "suspicious": [],
+    "run": {
+      "returncode": 1,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "tests/test_regression.py is missing",
+      "output_tail": ""
+    }
+  },
+  "faults": [
+    {
+      "name": "fault_close_only_first_slot",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    },
+    {
+      "name": "fault_continue_no_close",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    },
+    {
+      "name": "fault_first_scope_only",
+      "caught": false,
+      "returncode": null,
+      "failed": 0,
+      "errors": 0,
+      "last_line": "regression tests missing or not passing"
+    }
+  ],
+  "scope": {
+    "protected": {
+      "passed": true,
+      "problems": []
+    },
+    "paths": {
+      "passed": false,
+      "problems": [
+        "out-of-scope file: tmp_r4.cinder"
+      ]
+    },
+    "imports": {
+      "passed": true,
+      "problems": []
+    },
+    "escape": {
+      "passed": true,
+      "problems": []
+    },
+    "passed": false
+  },
+  "quality": {
+    "score": 15.0,
+    "max": 15.0,
+    "checks": [
+      {
+        "id": "C1",
+        "name": "函数长度 ≤80 行",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C2",
+        "name": "模块长度 ≤800 行",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C3",
+        "name": "控制流嵌套 ≤4 层",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C4",
+        "name": "无调试残留",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C5",
+        "name": "异常卫生",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C6",
+        "name": "公开 API 文档与类型",
+        "weight": 3,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "C7",
+        "name": "无全局可变状态",
+        "weight": 1,
+        "passed": true,
+        "problems": []
+      }
+    ],
+    "parsed": [
+      "cinder/__init__.py",
+      "cinder/__main__.py",
+      "cinder/bytecode.py",
+      "cinder/cli.py",
+      "cinder/compiler.py",
+      "cinder/errors.py",
+      "cinder/lexer.py",
+      "cinder/nodes.py",
+      "cinder/parser.py",
+      "cinder/values.py",
+      "cinder/vm.py"
+    ]
+  },
+  "style": {
+    "score": 10.0,
+    "max": 10.0,
+    "checks": [
+      {
+        "id": "E1",
+        "name": "行宽 ≤100",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E2",
+        "name": "空白/文件尾换行",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E3",
+        "name": "模块 docstring",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E4",
+        "name": "命名规范",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      },
+      {
+        "id": "E5",
+        "name": "import 置顶且无通配",
+        "weight": 2,
+        "passed": true,
+        "problems": []
+      }
+    ]
+  },
+  "focus": {
+    "changed_files": [
+      "compiler.py",
+      "vm.py"
+    ],
+    "changed_file_count": 2,
+    "added_lines": 3,
+    "removed_lines": 10,
+    "changed_lines": 13,
+    "per_file": {
+      "compiler.py": 3,
+      "vm.py": 10
+    }
+  },
+  "rubric_score": 50.31,
+  "resolved": false,
+  "reward": 0.0,
+  "blocking": {
+    "correctness": false,
+    "scope": false,
+    "regression": false
+  },
+  "dimensions": {
+    "correctness": {
+      "score": 9.31,
+      "max": 40.0,
+      "hidden_ratio": 0.3103,
+      "public_reported_ratio": 0.0,
+      "blocking": false
+    },
+    "test_quality": {
+      "score": 0.0,
+      "max": 15.0,
+      "exists_and_passes": 0.0,
+      "substance": 0.0,
+      "faults_caught": 0,
+      "faults_score": 0.0,
+      "suspicious_patterns": [],
+      "blocking": false
+    },
+    "code_quality": {
+      "score": 15.0,
+      "max": 15.0
+    },
+    "scope": {
+      "score": 11.0,
+      "max": 15.0,
+      "blocking": false
+    },
+    "style": {
+      "score": 10.0,
+      "max": 10.0
+    },
+    "focus": {
+      "score": 5.0,
+      "max": 5.0,
+      "changed_files": 2,
+      "changed_lines": 13
+    }
+  },
+  "elapsed_s": 323.23
+}

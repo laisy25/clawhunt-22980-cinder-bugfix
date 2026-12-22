@@ -1,0 +1,8 @@
+Cinder #22980 verifier — score 94.0/100 | resolved=True | reward=1.0
+  correctness 40.0/40 (hidden 29/29, public+reported 27/27)
+  test_quality 9.0/15 (faults caught 2/3, functions 8, asserts 9)
+  code_quality 15.0/15 | scope 15.0/15 | style 10.0/10 | focus 5.0/5
+  blocking: correctness=True scope=True regression=True
+  fault fault_close_only_first_slot: MISSED
+  fault fault_continue_no_close: caught
+  fault fault_first_scope_only: caught

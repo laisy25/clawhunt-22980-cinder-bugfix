@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "laisy25/cinder-closure-lifetime"
+authors = [{ name = "laisy25" }]
+description = "Fix a closure-lifetime bug in Cinder, a small bytecode compiler and stack VM: captured locals must be closed when scopes exit through exception unwinding, break or continue, while still-live captures stay open."
+keywords = [
+  "bug-fixing",
+  "compilers",
+  "interpreters",
+  "bytecode-vm",
+  "closures",
+  "upvalues",
+  "exceptions",
+  "python",
+  "expert",
+]
+
+[metadata]
+difficulty = "expert"
+category = "bug-fixing"
+domain = "compilers-interpreters"
+task_id = "clawhunt-22980"
+source = "clawhunt-22980"
+license = "MIT (code) + CC BY 4.0 (docs)"
+estimated_agent_time_minutes = 45
+rubric = "RUBRIC.md (repository root); executable scoring in harbor/tests/verifier/run_verifier.py"
+blocking_criteria = "BLOCKING_CRITERIA.md (repository root)"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+workdir = "/app"
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[solution]
+env = {}

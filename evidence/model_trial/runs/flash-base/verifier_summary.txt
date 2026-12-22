@@ -1,0 +1,10 @@
+Cinder #22980 verifier — score 50.31/100 | resolved=False | reward=0.0
+  correctness 9.31/40 (hidden 9/29, public+reported 0/27)
+  test_quality 0.0/15 (faults caught 0/3, functions 0, asserts 0)
+  code_quality 15.0/15 | scope 11.0/15 | style 10.0/10 | focus 5.0/5
+  blocking: correctness=False scope=False regression=False
+  hidden failed: same_frame_two_locals, same_frame_mutation_after_throw, live_capture_same_frame, cross_frame_basic, cross_frame_live_capture_guard, deep_unwind, exception_in_closure, rethrow_from_catch, throw_non_string_values, break_from_try_catch, continue_from_try, catch_break_scope, continue_catch_var_close, recursive_walk, closures_in_raised_catch, nested_try_same_frame, catch_shadowing, uncaught_from_nested, uncaught_nil, partial_output_then_uncaught
+  scope problems: out-of-scope file: tmp_r4.cinder
+  fault fault_close_only_first_slot: MISSED
+  fault fault_continue_no_close: MISSED
+  fault fault_first_scope_only: MISSED

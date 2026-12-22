@@ -1,0 +1,11 @@
+{
+  "changed": [
+    "cinder/compiler.py",
+    "cinder/vm.py"
+  ],
+  "added": [
+    "tests/test_regression.py"
+  ],
+  "deleted": [],
+  "diff_chars": 8080
+}

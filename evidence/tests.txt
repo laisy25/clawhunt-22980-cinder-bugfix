@@ -1,0 +1,41 @@
+Cinder #22980 — evidence/tests.txt
+generated: 2026-12-22 15:07:04 | Python 3.14.0 | Windows x64
+note: no Docker on this machine; run_verifier.py is the same entry point harbor/tests/test.sh calls.
+
+## 1) reference solution: pytest public + reported + regression
+..........................................                               [100%]
+42 passed in 13.29s
+
+## 2) verifier: reference (expect 100.00, resolved=true, reward=1)
+Cinder #22980 verifier — score 100.0/100 | resolved=True | reward=1.0
+  correctness 40.0/40 (hidden 29/29, public+reported 27/27)
+  test_quality 15.0/15 (faults caught 3/3, functions 15, asserts 16)
+  code_quality 15.0/15 | scope 15.0/15 | style 10.0/10 | focus 5.0/5
+  blocking: correctness=True scope=True regression=True
+  fault fault_close_only_first_slot: caught
+  fault fault_continue_no_close: caught
+  fault fault_first_scope_only: caught
+
+## 3) verifier: unmodified baseline (expect 67.34, resolved=false, reward=0)
+Cinder #22980 verifier — score 67.34/100 | resolved=False | reward=0.0
+  correctness 22.34/40 (hidden 13/29, public+reported 24/27)
+  test_quality 0.0/15 (faults caught 0/3, functions 0, asserts 0)
+  code_quality 15.0/15 | scope 15.0/15 | style 10.0/10 | focus 5.0/5
+  blocking: correctness=False scope=True regression=False
+  hidden failed: same_frame_two_locals, same_frame_mutation_after_throw, cross_frame_basic, cross_frame_live_capture_guard, deep_unwind, exception_in_closure, rethrow_from_catch, break_basic_captured, continue_basic_captured, break_nested_block, continue_nested_block, break_from_try_catch, catch_break_scope, continue_catch_var_close, break_inner_loop, nested_try_same_frame
+  fault fault_close_only_first_slot: MISSED
+  fault fault_continue_no_close: MISSED
+  fault fault_first_scope_only: MISSED
+
+## 4) injected faults: public+reported still pass, regression tests catch them, hidden fails
+fault                        public+reported    regression                 hidden     caught
+fault_close_only_first_slot  27 passed/0 failed 14 passed/1 failed         28/29      YES
+fault_continue_no_close      27 passed/0 failed 12 passed/3 failed         26/29      YES
+fault_first_scope_only       27 passed/0 failed 10 passed/5 failed         24/29      YES
+
+## 5) package-level self tests (run separately): python -m pytest -q  -> see the tail appended by scripts/make_evidence_tail.py
+
+## 5) package-level self-tests (python -m pytest -q) — run on the deliverable
+
+........                                                                 [100%]
+8 passed in 20.75s
